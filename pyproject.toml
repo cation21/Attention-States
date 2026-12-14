@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "attn"
+version = "0.1.0"
+description = "Self-supervised contrastive brain-body embeddings for attention states"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy", "scipy", "pandas", "pyarrow", "pyyaml", "scikit-learn", "torch",
+]
+
+[project.optional-dependencies]
+# Only needed to build the processed data (laptop); Kaggle training needs none of these.
+prep = ["mne", "neurokit2", "specparam", "pymatreader"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

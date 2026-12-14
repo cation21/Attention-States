@@ -1,0 +1,34 @@
+# Shared settings. Fixed before any model code; every script reads this file.
+
+paths:
+  # Local default is outside OneDrive. Override with the ATTN_DATA environment variable.
+  # On Kaggle, the processed dataset is found automatically under /kaggle/input.
+  data_root: C:/attn-data
+  montage: configs/montage.txt
+
+eeg:
+  fs: 256            # Hz, all datasets resampled to this
+  l_freq: 1.0        # band-pass, identical for all datasets
+  h_freq: 45.0
+  reference: average # computed after reducing to the canonical montage
+
+body:
+  fs: 4              # Hz for the cardiac IBI series and GSR
+  gaze_fs: 25        # Hz for pupil / gaze position
+  ibi_min: 0.3       # s, physiologically plausible beat intervals
+  ibi_max: 2.0
+  ibi_max_jump: 0.3  # reject beats that change the interval by more than 30%
+
+windows:
+  length: 10.0       # s
+  stride: 5.0        # s
+  neg_exclusion: 10.0  # s, windows closer than this to the anchor are not negatives
+  gsr_lag: 2.0       # s, GSR ablation shifts the GSR window later by this
+
+cogbci:
+  subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  tasks: [zeroBACK, oneBACK, twoBACK, RS_Beg_EO, RS_Beg_EC, RS_End_EO, RS_End_Ec]
+
+meditation:
+  pre_probe: 20.0    # s of EEG before each probe that carry the probe's ratings
+  probe_gap: 0.5     # s skipped just before the probe tone

@@ -1,0 +1,14 @@
+# Main model: EEG <-> cardiac (IBI series) contrastive pretraining.
+name: eeg_cardiac
+modalities: [cardiac]        # add gsr for the ablation (configs/ablation_gsr.yaml)
+seed: 13
+epochs: 40                   # fixed; the last epoch is used (no early stopping on any test data)
+lr: 3.0e-4
+weight_decay: 0.05
+groups_per_batch: 4
+per_group: 48                # windows per person-session in a batch
+min_cardiac_valid: 0.8       # fraction of the window with clean beats
+temperature: 0.07
+augment: true
+val_sessions: [S2]           # COG-BCI week 2: only monitors EEG->heart retrieval, never selects
+num_seeds: 1

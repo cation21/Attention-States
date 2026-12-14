@@ -1,0 +1,16 @@
+# Tiny run to check the whole pipeline on a laptop CPU before every Kaggle push.
+name: smoke
+modalities: [cardiac, gsr]
+gsr_weight: 0.5
+seed: 13
+epochs: 1
+max_steps: 5
+lr: 3.0e-4
+weight_decay: 0.05
+groups_per_batch: 2
+per_group: 8
+min_cardiac_valid: 0.5
+temperature: 0.07
+augment: true
+val_sessions: [S2]
+num_seeds: 1

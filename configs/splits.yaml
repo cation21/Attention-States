@@ -1,0 +1,15 @@
+# Fixed before modelling. tests/test_pipeline.py checks that nothing in `held_out`
+# can reach pretraining.
+
+pretrain:
+  phone: all                 # all ds007537 participants, both conditions (no labels used)
+  cogbci_sessions: [S1]      # week 1 only; S3 is the cross-session test
+held_out:
+  cogbci_sessions: [S3]      # never seen in pretraining, not even unlabelled
+  meditation: all            # ds001787 is a zero-shot transfer test
+
+evaluation:
+  phone_vs_video:   {dataset: phone, cv: leave_one_subject_out}
+  reels_vs_gaming:  {dataset: phone, cv: leave_one_subject_out, app_types: {S: 1, G: 0}}
+  nback_cross_session: {dataset: cogbci, train_session: S1, test_session: S3, classes: {zeroBACK: 0, twoBACK: 1}}
+  mind_wandering:   {dataset: meditation, cv: leave_one_subject_out, focus_mw_max: 1, wander_mw_min: 2}
